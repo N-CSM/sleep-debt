@@ -5,104 +5,125 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>睡眠負債帳單｜rest.to.create</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@500;600;700&display=swap');
 
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Inter','Noto Sans TC',-apple-system,BlinkMacSystemFont,sans-serif;background:#F3F4F6;color:#111827;min-height:100vh;line-height:1.6}
+body{font-family:'Noto Sans TC',sans-serif;background:#FCFCFA;color:#2B2624;min-height:100vh;line-height:1.6}
+h1,h2,h3,h4,.st,.bnum,.cc-num,.mv{font-family:'Noto Serif TC',serif;font-weight:600}
+
 .w{max-width:640px;margin:0 auto;padding:2.5rem 1.25rem 5rem}
 .hd{text-align:center;margin-bottom:3rem}
-.hd-tag{font-size:12px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:#4B5563;margin-bottom:.75rem}
-.hd h1{font-size:28px;font-weight:700;color:#111827;margin-bottom:.75rem;line-height:1.3;letter-spacing:-0.02em}
-.hd p{font-size:15px;color:#4B5563;line-height:1.7}
+.hd-tag{font-size:12px;font-weight:500;letter-spacing:.15em;text-transform:uppercase;color:#8F8880;margin-bottom:.75rem}
+.hd h1{font-size:32px;color:#2B2624;margin-bottom:.75rem;line-height:1.3;letter-spacing:0.02em}
+.hd p{font-size:15px;color:#6B6661;line-height:1.7}
+
 .sec{margin-bottom:1.5rem}
-.card{background:#FFFFFF;border:1px solid #E5E7EB;border-radius:16px;padding:1.5rem 1.75rem;box-shadow:0 4px 6px -1px rgba(0,0,0,0.02)}
+.card{background:#FFFFFF;border:1px solid #EBE8E3;border-radius:12px;padding:1.5rem 1.75rem;box-shadow:0 4px 12px rgba(43,38,36,0.02)}
 .sh{display:flex;align-items:center;gap:12px;margin-bottom:1rem}
-.sn{width:24px;height:24px;border-radius:50%;background:#F3F4F6;border:1px solid #E5E7EB;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:#374151;flex-shrink:0}
-.st{font-size:16px;font-weight:600;color:#111827}
-.sd{font-size:14px;color:#6B7280;margin-bottom:1.25rem;line-height:1.6}
+.sn{width:24px;height:24px;border-radius:50%;background:#F8F5EE;border:1px solid #E8DCC0;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;color:#CBA344;flex-shrink:0}
+.st{font-size:18px;color:#2B2624;letter-spacing:0.02em}
+.sd{font-size:14px;color:#8F8880;margin-bottom:1.25rem;line-height:1.6}
+
 .gr{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
 .f{display:flex;flex-direction:column;gap:6px}
-.f label{font-size:13px;color:#4B5563;font-weight:500}
-.f input,.f select{font-size:15px;padding:10px 12px;border-radius:8px;border:1px solid #D1D5DB;background:#F9FAFB;color:#111827;width:100%;-webkit-appearance:none;appearance:none;transition:all 0.2s}
-.f input:focus,.f select:focus{outline:none;border-color:#6B7280;background:#FFFFFF;box-shadow:0 0 0 3px rgba(107,114,128,0.1)}
+.f label{font-size:13px;color:#6B6661;font-weight:500}
+.f input,.f select{font-size:15px;padding:10px 12px;border-radius:6px;border:1px solid #EBE8E3;background:#FCFCFA;color:#2B2624;width:100%;-webkit-appearance:none;appearance:none;transition:all 0.2s}
+.f input:focus,.f select:focus{outline:none;border-color:#CBA344;background:#FFFFFF;box-shadow:0 0 0 3px rgba(203,163,68,0.1)}
+
 .sl-grp{margin-bottom:16px}
-.sl-lbl{font-size:13px;color:#4B5563;font-weight:500;margin-bottom:8px}
+.sl-lbl{font-size:13px;color:#6B6661;font-weight:500;margin-bottom:8px}
 .sl-row{display:flex;align-items:center;gap:12px}
-.sl-row input[type=range]{flex:1;accent-color:#374151}
-.sl-val{font-size:14px;font-weight:600;color:#111827;min-width:54px;text-align:right}
+.sl-row input[type=range]{flex:1;accent-color:#CBA344}
+.sl-val{font-size:14px;font-weight:500;color:#2B2624;min-width:54px;text-align:right}
+
 .tgl{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
-.tb{font-size:13px;padding:6px 14px;border-radius:99px;border:1px solid #D1D5DB;background:#F9FAFB;color:#6B7280;font-weight:500;cursor:pointer;transition:all .2s}
-.tb.on{background:#111827;border-color:#111827;color:#FFFFFF;}
+.tb{font-size:13px;padding:6px 14px;border-radius:99px;border:1px solid #EBE8E3;background:#FCFCFA;color:#8F8880;font-weight:500;cursor:pointer;transition:all .2s}
+.tb.on{background:#CBA344;border-color:#CBA344;color:#FFFFFF;}
+
 .mi{display:none}.mi.vis{display:block}
 .mrow{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
 .mitem{display:flex;flex-direction:column;gap:6px}
-.mitem label{font-size:12px;color:#6B7280;font-weight:500}
-.mitem input{font-size:15px;padding:8px 10px;border-radius:8px;border:1px solid #D1D5DB;background:#F9FAFB;color:#111827;width:100%}
-.data-ref{background:#F3F4F6;border-radius:12px;padding:1rem 1.25rem;margin-bottom:16px;border:1px solid #E5E7EB}
-.dr-title{font-size:12px;font-weight:600;color:#4B5563;letter-spacing:.05em;text-transform:uppercase;margin-bottom:.75rem}
+.mitem label{font-size:12px;color:#8F8880;font-weight:500}
+.mitem input{font-size:15px;padding:8px 10px;border-radius:6px;border:1px solid #EBE8E3;background:#FCFCFA;color:#2B2624;width:100%}
+
+.data-ref{background:#F8F5EE;border-radius:8px;padding:1rem 1.25rem;margin-bottom:16px;border:1px solid #E8DCC0}
+.dr-title{font-size:12px;font-weight:500;color:#8F8880;letter-spacing:.05em;margin-bottom:.75rem}
 .dr-grid{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;align-items:baseline}
-.dr-pct{font-size:14px;font-weight:700;color:#DC2626}
-.dr-desc{font-size:13px;color:#4B5563;line-height:1.5}
-.dr-src{font-size:11px;color:#9CA3AF;margin-top:.75rem;line-height:1.4}
-.prod-live{display:flex;align-items:center;gap:10px;margin-top:8px;padding:.75rem 1rem;background:#FEF2F2;border:1px solid #FEE2E2;border-radius:8px;flex-wrap:wrap}
-.prod-live span{font-size:13px;color:#991B1B}
-.prod-live strong{font-size:15px;font-weight:700;color:#7F1D1D}
+.dr-pct{font-size:14px;font-weight:600;color:#CBA344}
+.dr-desc{font-size:13px;color:#6B6661;line-height:1.5}
+.dr-src{font-size:11px;color:#B4ACA2;margin-top:.75rem;line-height:1.4}
+
+.prod-live{display:flex;align-items:center;gap:10px;margin-top:8px;padding:.75rem 1rem;background:#FCFCFA;border:1px solid #EBE8E3;border-radius:6px;flex-wrap:wrap}
+.prod-live span{font-size:13px;color:#8F8880}
+.prod-live strong{font-size:15px;font-weight:600;color:#2B2624}
+
 .fam-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
-.fam-card{background:#F9FAFB;border-radius:12px;padding:1rem 1.25rem;border:1px solid #E5E7EB}
-.fam-card h4{font-size:14px;font-weight:600;color:#111827;margin-bottom:.75rem}
+.fam-card{background:#FCFCFA;border-radius:8px;padding:1rem 1.25rem;border:1px solid #EBE8E3}
+.fam-card h4{font-size:15px;color:#2B2624;margin-bottom:.75rem}
 .fam-card .f label{font-size:12px}
-.fam-hint{font-size:13px;color:#6B7280;line-height:1.5;margin-top:8px}
-.calc-btn{width:100%;padding:16px;background:#111827;border:none;border-radius:12px;font-size:16px;font-weight:600;color:#FFFFFF;cursor:pointer;margin-top:1rem;transition:all .2s;letter-spacing:.02em;box-shadow:0 4px 6px -1px rgba(0,0,0,0.1)}
-.calc-btn:hover{background:#374151;transform:translateY(-1px)}
+.fam-hint{font-size:13px;color:#8F8880;line-height:1.5;margin-top:8px}
+
+.calc-btn{width:100%;padding:16px;background:#CBA344;border:none;border-radius:8px;font-size:16px;font-weight:500;color:#FFFFFF;cursor:pointer;margin-top:1rem;transition:all .2s;letter-spacing:.05em;box-shadow:0 4px 12px rgba(203,163,68,0.2)}
+.calc-btn:hover{background:#B5913D;transform:translateY(-1px)}
 .calc-btn:active{transform:translateY(1px)}
+
 .res{display:none;margin-top:2rem}.res.vis{display:block}
-.divider{height:1px;background:#E5E7EB;margin:2rem 0}
-.banner{text-align:center;padding:2rem 1.5rem;border-radius:16px;border:1px solid #E5E7EB;background:#FFFFFF;margin-bottom:1.5rem;box-shadow:0 10px 15px -3px rgba(0,0,0,0.05)}
-.banner .blbl{font-size:13px;font-weight:600;color:#6B7280;letter-spacing:.08em;text-transform:uppercase;margin-bottom:.5rem}
-.banner .bnum{font-size:46px;font-weight:700;color:#DC2626;line-height:1.1;letter-spacing:-.03em}
-.banner .bsub{font-size:14px;color:#4B5563;margin-top:8px}
-.cost-compare{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#E5E7EB;border-radius:16px;overflow:hidden;margin-bottom:1.5rem;border:1px solid #E5E7EB}
+.divider{height:1px;background:#EBE8E3;margin:2rem 0}
+
+.banner{text-align:center;padding:2.5rem 1.5rem;border-radius:12px;border:1px solid #CBA344;background:#F8F5EE;margin-bottom:1.5rem}
+.banner .blbl{font-size:13px;font-weight:500;color:#8F8880;letter-spacing:.08em;margin-bottom:.5rem}
+.banner .bnum{font-size:42px;color:#CBA344;line-height:1.1;letter-spacing:0.02em}
+.banner .bsub{font-size:14px;color:#6B6661;margin-top:8px}
+
+.cost-compare{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#EBE8E3;border-radius:12px;overflow:hidden;margin-bottom:1.5rem;border:1px solid #EBE8E3}
 .cc-cell{background:#FFFFFF;padding:1.5rem}
-.cc-cell .cc-lbl{font-size:13px;color:#6B7280;font-weight:500;margin-bottom:.75rem;line-height:1.5}
-.cc-cell .cc-num{font-size:24px;font-weight:700;color:#111827;line-height:1.2;margin-bottom:.25rem;letter-spacing:-.02em}
-.cc-cell .cc-sub{font-size:12px;color:#9CA3AF}
-.cc-cell .cc-bar{height:6px;border-radius:3px;background:#F3F4F6;margin-top:1rem;overflow:hidden}
-.cc-cell .cc-fill{height:100%;border-radius:3px;background:#374151;transition:width .6s cubic-bezier(0.4, 0, 0.2, 1)}
+.cc-cell .cc-lbl{font-size:13px;color:#8F8880;font-weight:500;margin-bottom:.75rem;line-height:1.5}
+.cc-cell .cc-num{font-size:24px;color:#2B2624;line-height:1.2;margin-bottom:.25rem}
+.cc-cell .cc-sub{font-size:12px;color:#B4ACA2}
+.cc-cell .cc-bar{height:4px;border-radius:2px;background:#F0EDE8;margin-top:1rem;overflow:hidden}
+.cc-cell .cc-fill{height:100%;border-radius:2px;background:#CBA344;transition:width .6s cubic-bezier(0.4, 0, 0.2, 1)}
+
 .mg{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:1.5rem}
-.mc{background:#FFFFFF;border-radius:12px;padding:1.25rem;border:1px solid #E5E7EB}
-.mc .ml{font-size:12px;font-weight:600;color:#6B7280;margin-bottom:6px;text-transform:uppercase;letter-spacing:0.05em}
-.mc .mv{font-size:22px;font-weight:700;color:#111827;line-height:1.2;letter-spacing:-.02em}
-.mc .ms{font-size:12px;color:#6B7280;margin-top:4px;line-height:1.4}
-.cost-table,.fam-res,.wl{background:#FFFFFF;border:1px solid #E5E7EB;border-radius:16px;padding:1.5rem 1.75rem;margin-bottom:1.5rem}
-.cost-table h3,.fam-res h3,.wl h3{font-size:16px;font-weight:600;color:#111827;margin-bottom:1rem}
-.ct-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #F3F4F6}
+.mc{background:#FFFFFF;border-radius:12px;padding:1.25rem;border:1px solid #EBE8E3}
+.mc .ml{font-size:12px;font-weight:500;color:#8F8880;margin-bottom:6px;letter-spacing:0.05em}
+.mc .mv{font-size:22px;color:#2B2624;line-height:1.2}
+.mc .ms{font-size:12px;color:#8F8880;margin-top:4px;line-height:1.4}
+
+.cost-table,.fam-res,.wl{background:#FFFFFF;border:1px solid #EBE8E3;border-radius:12px;padding:1.5rem 1.75rem;margin-bottom:1.5rem}
+.cost-table h3,.fam-res h3,.wl h3{font-size:18px;color:#2B2624;margin-bottom:1.25rem}
+
+.ct-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #FCFCFA}
 .ct-row:last-child{border-bottom:none}
-.ct-row.total{padding-top:16px;margin-top:4px;border-top:2px solid #E5E7EB}
-.ct-row.total .ct-label{font-weight:600;color:#111827;font-size:15px}
-.ct-row.total .ct-val{font-weight:700;color:#DC2626;font-size:18px}
-.ct-label{font-size:14px;color:#4B5563}
-.ct-val{font-size:14px;color:#111827;font-weight:600}
-.ct-val.zero{color:#9CA3AF;font-weight:400}
-.fam-row{display:flex;justify-content:space-between;align-items:flex-start;padding:12px 0;border-bottom:1px solid #F3F4F6;gap:16px}
+.ct-row.total{padding-top:16px;margin-top:4px;border-top:1px solid #EBE8E3}
+.ct-row.total .ct-label{font-weight:500;color:#2B2624;font-size:15px}
+.ct-row.total .ct-val{font-weight:600;color:#CBA344;font-size:18px}
+.ct-label{font-size:14px;color:#6B6661}
+.ct-val{font-size:14px;color:#2B2624;font-weight:500}
+
+.fam-row{display:flex;justify-content:space-between;align-items:flex-start;padding:12px 0;border-bottom:1px solid #FCFCFA;gap:16px}
 .fam-row:last-child{border-bottom:none}
-.fam-row .fn{font-size:14px;font-weight:600;color:#111827;flex-shrink:0}
-.fam-row .fr{font-size:13px;color:#6B7280;text-align:right;flex:1;line-height:1.5}
-.wi{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #F3F4F6;align-items:flex-start}
+.fam-row .fn{font-size:14px;font-weight:500;color:#2B2624;flex-shrink:0}
+.fam-row .fr{font-size:13px;color:#6B6661;text-align:right;flex:1;line-height:1.5}
+
+.wi{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #FCFCFA;align-items:flex-start}
 .wi:last-child{border-bottom:none}
-.wi p{font-size:14px;color:#374151;line-height:1.6}
-.wdot{width:6px;height:6px;border-radius:50%;background:#DC2626;flex-shrink:0;margin-top:8px}
-.closing{background:#111827;border-radius:16px;padding:2.5rem 2rem;text-align:center;color:#FFFFFF}
-.closing h3{font-size:20px;font-weight:600;color:#FFFFFF;margin-bottom:.75rem;line-height:1.4}
-.closing p{font-size:15px;color:#9CA3AF;line-height:1.8;margin-bottom:2rem}
-.cta-block{display:flex;flex-direction:column;align-items:center;gap:12px}
-.cta-main{display:inline-block;padding:14px 36px;background:#FFFFFF;border-radius:99px;font-size:15px;font-weight:600;color:#111827;text-decoration:none;transition:all .2s;letter-spacing:.02em}
-.cta-main:hover{background:#F3F4F6;transform:scale(1.02)}
-.cta-note{font-size:13px;color:#D1D5DB;text-decoration:underline;transition:color .2s}
-.cta-note:hover{color:#FFFFFF}
+.wi p{font-size:14px;color:#6B6661;line-height:1.6}
+.wdot{width:4px;height:4px;border-radius:50%;background:#CBA344;flex-shrink:0;margin-top:9px}
+
+.closing{background:#2B2624;border-radius:12px;padding:2.5rem 2rem;text-align:center;color:#FFFFFF}
+.closing h3{font-size:22px;color:#CBA344;margin-bottom:.75rem;line-height:1.4}
+.closing p{font-size:15px;color:#D8D3CD;line-height:1.8;margin-bottom:2rem}
+
+.cta-block{display:flex;flex-direction:column;align-items:center;gap:16px}
+.cta-main{display:inline-block;padding:14px 36px;background:#CBA344;border-radius:8px;font-size:15px;font-weight:500;color:#FFFFFF;text-decoration:none;transition:all .2s;letter-spacing:.05em}
+.cta-main:hover{background:#B5913D;}
+.cta-note{font-size:13px;color:#A8A096;text-decoration:none;transition:color .2s;border-bottom:1px solid #A8A096;padding-bottom:2px}
+.cta-note:hover{color:#FFFFFF;border-color:#FFFFFF}
+
 @media(max-width:480px){
   .gr,.mg,.fam-grid,.mrow,.cost-compare{grid-template-columns:1fr}
-  .hd h1{font-size:24px}
-  .banner .bnum{font-size:38px}
+  .hd h1{font-size:26px}
+  .banner .bnum{font-size:36px}
   .w{padding:1.5rem 1rem 3rem}
 }
 </style>
@@ -178,7 +199,7 @@ body{font-family:'Inter','Noto Sans TC',-apple-system,BlinkMacSystemFont,sans-se
     </div>
     <div class="prod-live">
       <span>每月等效損失</span><strong id="prod_mo">NT$9,000</strong>
-      <span style="color:#FCA5A5">／</span><span>每年</span><strong id="prod_yr">NT$108,000</strong>
+      <span style="color:#CBA344">／</span><span>每年</span><strong id="prod_yr">NT$108,000</strong>
     </div>
   </div>
 </div></div>
@@ -258,9 +279,9 @@ body{font-family:'Inter','Noto Sans TC',-apple-system,BlinkMacSystemFont,sans-se
 <div id="fam_section" class="fam-res" style="display:none">
   <h3>你目前承擔的照顧責任</h3>
   <div id="fam_rows"></div>
-  <div class="wi" style="border-top:1px solid #F3F4F6;padding-top:12px;margin-top:8px">
+  <div class="wi" style="border-top:1px solid #FCFCFA;padding-top:12px;margin-top:8px">
     <div class="wdot" style="margin-top:8px"></div>
-    <p id="fam_msg" style="font-size:14px;color:#4B5563;line-height:1.6"></p>
+    <p id="fam_msg" style="font-size:14px;color:#6B6661;line-height:1.6"></p>
   </div>
 </div>
 
@@ -270,7 +291,7 @@ body{font-family:'Inter','Noto Sans TC',-apple-system,BlinkMacSystemFont,sans-se
   <h3 id="c_title">你不是在省錢，你是在賒帳</h3>
   <p id="c_msg">身體沒有倒閉的選項，只有提早或延後還債的差別。</p>
   <div class="cta-block">
-    <a class="cta-main" href="https://line.me/ti/p/m_BF--vKUs" target="_blank" rel="noopener">預約體驗，從這裡開始 ↗</a>
+    <a class="cta-main" href="https://line.me/ti/p/m_BF--vKUs" target="_blank" rel="noopener">免費體質檢測 ➔</a>
     <a class="cta-note" href="https://rest-to-create.notion.site/35a0f7313a4380538ef1e040f5200680?pvs=73" target="_blank" rel="noopener">讓家人中風一年半花了兩百萬的江涵，幫您把錢錢省下來</a>
   </div>
 </div>
