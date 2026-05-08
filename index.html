@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>睡眠負債帳單｜rest.to.create</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans TC',sans-serif;background:#f9f9f8;color:#1a1a1a;min-height:100vh}
+.w{max-width:640px;margin:0 auto;padding:2rem 1.25rem 4rem}
+.hd{text-align:center;margin-bottom:2.5rem}
+.hd-tag{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#999;margin-bottom:.5rem}
+.hd h1{font-size:26px;font-weight:500;color:#1a1a1a;margin-bottom:.5rem;line-height:1.3}
+.hd p{font-size:14px;color:#666;line-height:1.7}
+.sec{margin-bottom:1.25rem}
+.card{background:#fff;border:0.5px solid #e5e5e5;border-radius:14px;padding:1.25rem 1.5rem}
+.sh{display:flex;align-items:center;gap:9px;margin-bottom:.9rem}
+.sn{width:20px;height:20px;border-radius:50%;background:#f3f3f2;border:0.5px solid #ddd;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;color:#888;flex-shrink:0}
+.st{font-size:14px;font-weight:500;color:#1a1a1a}
+.sd{font-size:13px;color:#666;margin-bottom:.9rem;line-height:1.6}
+.gr{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.f{display:flex;flex-direction:column;gap:4px}
+.f label{font-size:12px;color:#666;font-weight:500}
+.f input,.f select{font-size:14px;padding:8px 10px;border-radius:8px;border:0.5px solid #ddd;background:#f9f9f8;color:#1a1a1a;width:100%;-webkit-appearance:none;appearance:none}
+.f input:focus,.f select:focus{outline:none;border-color:#bbb;background:#fff}
+.sl-grp{margin-bottom:10px}
+.sl-lbl{font-size:12px;color:#666;margin-bottom:4px}
+.sl-row{display:flex;align-items:center;gap:10px}
+.sl-row input[type=range]{flex:1;accent-color:#555}
+.sl-val{font-size:13px;font-weight:500;color:#1a1a1a;min-width:48px;text-align:right}
+.tgl{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}
+.tb{font-size:12px;padding:5px 12px;border-radius:99px;border:0.5px solid #ddd;background:transparent;color:#888;cursor:pointer;transition:all .15s}
+.tb.on{background:#f3f3f2;border-color:#bbb;color:#1a1a1a;font-weight:500}
+.mi{display:none}.mi.vis{display:block}
+.mrow{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:8px}
+.mitem{display:flex;flex-direction:column;gap:3px}
+.mitem label{font-size:11px;color:#999}
+.mitem input{font-size:14px;padding:7px 8px;border-radius:8px;border:0.5px solid #ddd;background:#f9f9f8;color:#1a1a1a;width:100%}
+.data-ref{background:#f9f9f8;border-radius:10px;padding:.8rem 1rem;margin-bottom:10px;border:0.5px solid #eee}
+.dr-title{font-size:11px;font-weight:500;color:#999;letter-spacing:.06em;text-transform:uppercase;margin-bottom:.5rem}
+.dr-grid{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;align-items:baseline}
+.dr-pct{font-size:13px;font-weight:600;color:#1a1a1a}
+.dr-desc{font-size:12px;color:#666;line-height:1.5}
+.dr-src{font-size:11px;color:#aaa;margin-top:.5rem;line-height:1.4}
+.prod-live{display:flex;align-items:center;gap:8px;margin-top:6px;padding:.5rem .75rem;background:#f3f3f2;border-radius:8px;flex-wrap:wrap}
+.prod-live span{font-size:12px;color:#999}
+.prod-live strong{font-size:14px;font-weight:600;color:#1a1a1a}
+.fam-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.fam-card{background:#f9f9f8;border-radius:10px;padding:.9rem 1rem;border:0.5px solid #eee}
+.fam-card h4{font-size:13px;font-weight:500;color:#1a1a1a;margin-bottom:.6rem}
+.fam-card .f label{font-size:11px}
+.fam-hint{font-size:12px;color:#aaa;line-height:1.5;margin-top:6px}
+.calc-btn{width:100%;padding:14px;background:#1a1a1a;border:none;border-radius:12px;font-size:15px;font-weight:500;color:#fff;cursor:pointer;margin-top:.5rem;transition:all .15s;letter-spacing:.02em}
+.calc-btn:hover{background:#333}
+.calc-btn:active{transform:scale(0.99)}
+.res{display:none;margin-top:1.75rem}.res.vis{display:block}
+.divider{height:0.5px;background:#e5e5e5;margin:1.5rem 0}
+.banner{text-align:center;padding:1.75rem 1rem;border-radius:14px;border:0.5px solid #e5e5e5;background:#f3f3f2;margin-bottom:1rem}
+.banner .blbl{font-size:11px;color:#aaa;letter-spacing:.08em;text-transform:uppercase;margin-bottom:.4rem}
+.banner .bnum{font-size:42px;font-weight:600;color:#1a1a1a;line-height:1.1;letter-spacing:-.02em}
+.banner .bsub{font-size:13px;color:#888;margin-top:5px}
+.cost-compare{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#e5e5e5;border-radius:14px;overflow:hidden;margin-bottom:1rem}
+.cc-cell{background:#fff;padding:1.1rem 1.25rem}
+.cc-cell .cc-lbl{font-size:11px;color:#aaa;margin-bottom:.5rem;line-height:1.5}
+.cc-cell .cc-num{font-size:22px;font-weight:600;color:#1a1a1a;line-height:1.2;margin-bottom:.25rem;letter-spacing:-.01em}
+.cc-cell .cc-sub{font-size:11px;color:#bbb}
+.cc-cell .cc-bar{height:4px;border-radius:2px;background:#f0f0f0;margin-top:.75rem;overflow:hidden}
+.cc-cell .cc-fill{height:100%;border-radius:2px;background:#888;transition:width .5s ease}
+.mg{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:1rem}
+.mc{background:#fff;border-radius:10px;padding:.9rem 1rem;border:0.5px solid #e5e5e5}
+.mc .ml{font-size:11px;color:#aaa;margin-bottom:5px}
+.mc .mv{font-size:20px;font-weight:600;color:#1a1a1a;line-height:1.2;letter-spacing:-.01em}
+.mc .ms{font-size:11px;color:#aaa;margin-top:3px;line-height:1.4}
+.cost-table{background:#fff;border:0.5px solid #e5e5e5;border-radius:14px;padding:1.25rem 1.5rem;margin-bottom:1rem}
+.cost-table h3{font-size:14px;font-weight:500;color:#1a1a1a;margin-bottom:.75rem}
+.ct-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:0.5px solid #f0f0f0}
+.ct-row:last-child{border-bottom:none}
+.ct-row.total{padding-top:12px;margin-top:2px;border-top:0.5px solid #ddd}
+.ct-row.total .ct-label{font-weight:500;color:#1a1a1a;font-size:14px}
+.ct-row.total .ct-val{font-weight:600;color:#1a1a1a;font-size:16px}
+.ct-label{font-size:13px;color:#666}
+.ct-val{font-size:13px;color:#1a1a1a;font-weight:500}
+.ct-val.zero{color:#bbb;font-weight:400}
+.fam-res{background:#fff;border:0.5px solid #e5e5e5;border-radius:14px;padding:1.25rem 1.5rem;margin-bottom:1rem}
+.fam-res h3{font-size:14px;font-weight:500;color:#1a1a1a;margin-bottom:.75rem}
+.fam-row{display:flex;justify-content:space-between;align-items:flex-start;padding:8px 0;border-bottom:0.5px solid #f0f0f0;gap:12px}
+.fam-row:last-child{border-bottom:none}
+.fam-row .fn{font-size:13px;color:#1a1a1a;flex-shrink:0}
+.fam-row .fr{font-size:12px;color:#888;text-align:right;flex:1}
+.wl{background:#fff;border:0.5px solid #e5e5e5;border-radius:14px;padding:1.25rem 1.5rem;margin-bottom:1rem}
+.wl h3{font-size:14px;font-weight:500;color:#1a1a1a;margin-bottom:.75rem}
+.wi{display:flex;gap:10px;padding:9px 0;border-bottom:0.5px solid #f0f0f0;align-items:flex-start}
+.wi:last-child{border-bottom:none}
+.wi p{font-size:13px;color:#555;line-height:1.6}
+.wdot{width:5px;height:5px;border-radius:50%;background:#ccc;flex-shrink:0;margin-top:7px}
+.closing{background:#fff;border:0.5px solid #e5e5e5;border-radius:14px;padding:1.75rem 1.5rem;text-align:center}
+.closing h3{font-size:17px;font-weight:500;color:#1a1a1a;margin-bottom:.6rem;line-height:1.4}
+.closing p{font-size:14px;color:#666;line-height:1.8;margin-bottom:1.5rem}
+.cta-block{display:flex;flex-direction:column;align-items:center;gap:8px}
+.cta-main{display:inline-block;padding:12px 32px;background:#1a1a1a;border-radius:99px;font-size:14px;font-weight:500;color:#fff;cursor:pointer;text-decoration:none;transition:all .15s;letter-spacing:.02em}
+.cta-main:hover{background:#333}
+.cta-note{font-size:12px;color:#aaa}
+@media(max-width:480px){
+  .gr,.mg,.fam-grid,.mrow,.cost-compare{grid-template-columns:1fr}
+  .hd h1{font-size:22px}
+  .banner .bnum{font-size:34px}
+}
+</style>
+</head>
+<body>
+<div class="w">
+<div class="hd">
+  <p class="hd-tag">健康成本試算</p>
+  <h1>你的睡眠負債帳單</h1>
+  <p>失眠不只是你的事——<br>你一個人的體力，撐著多少人的未來？</p>
+</div>
+
+<div class="sec"><div class="card">
+  <div class="sh"><div class="sn">1</div><span class="st">你的睡眠現況</span></div>
+  <p class="sd">誠實填寫，這份帳單才真的有用。</p>
+  <div class="gr">
+    <div class="f"><label>每晚實際睡幾小時</label><input type="number" id="actual" value="5" min="1" max="12" step="0.5"/></div>
+    <div class="f"><label>你覺得自己需要幾小時</label><input type="number" id="needed" value="7.5" min="4" max="12" step="0.5"/></div>
+  </div>
+  <div class="sl-grp">
+    <p class="sl-lbl">這樣的狀況已持續多久</p>
+    <div class="sl-row"><input type="range" min="1" max="120" value="12" step="1" id="dur" oninput="ds('dur_o',this.value+'個月')"/><span class="sl-val" id="dur_o">12個月</span></div>
+  </div>
+  <div class="sl-grp">
+    <p class="sl-lbl">白天疲勞影響工作幾成（0 = 沒影響，10 = 完全無法運作）</p>
+    <div class="sl-row"><input type="range" min="0" max="10" value="4" step="1" id="fat" oninput="ds('fat_o',this.value)"/><span class="sl-val" id="fat_o">4</span></div>
+  </div>
+</div></div>
+
+<div class="sec"><div class="card">
+  <div class="sh"><div class="sn">2</div><span class="st">你每個月花多少在「硬撐」</span></div>
+  <p class="sd">這些是你為了讓自己繼續運作付出的隱形代價。勾選你有的花費，如實填入。</p>
+  <div class="tgl">
+    <button class="tb on" onclick="tog('s_coffee',this)">咖啡/提神飲</button>
+    <button class="tb on" onclick="tog('s_meds',this)">藥物</button>
+    <button class="tb" onclick="tog('s_supp',this)">保健品</button>
+    <button class="tb" onclick="tog('s_clinic',this)">診療/身心科</button>
+    <button class="tb" onclick="tog('s_massage',this)">按摩/舒壓</button>
+    <button class="tb" onclick="tog('s_prod',this)">效率損失換算</button>
+  </div>
+  <div id="s_coffee" class="mi vis"><div class="mrow">
+    <div class="mitem"><label>咖啡/手搖 每月(元)</label><input type="number" id="c1" value="1200" min="0"/></div>
+    <div class="mitem"><label>能量飲/機能飲 每月(元)</label><input type="number" id="c2" value="400" min="0"/></div>
+  </div></div>
+  <div id="s_meds" class="mi vis"><div class="mrow">
+    <div class="mitem"><label>安眠/助眠藥 每月(元)</label><input type="number" id="m1" value="300" min="0"/></div>
+    <div class="mitem"><label>止痛/頭痛藥 每月(元)</label><input type="number" id="m2" value="150" min="0"/></div>
+  </div></div>
+  <div id="s_supp" class="mi"><div class="mrow">
+    <div class="mitem"><label>保健食品/維他命 每月(元)</label><input type="number" id="p1" value="800" min="0"/></div>
+  </div></div>
+  <div id="s_clinic" class="mi"><div class="mrow">
+    <div class="mitem"><label>門診/身心科 每月(元)</label><input type="number" id="cl1" value="600" min="0"/></div>
+    <div class="mitem"><label>自費檢查 每月(元)</label><input type="number" id="cl2" value="0" min="0"/></div>
+  </div></div>
+  <div id="s_massage" class="mi"><div class="mrow">
+    <div class="mitem"><label>按摩/整體/SPA 每月(元)</label><input type="number" id="ms1" value="1200" min="0"/></div>
+  </div></div>
+  <div id="s_prod" class="mi">
+    <div class="data-ref">
+      <p class="dr-title">研究數據參考——失眠讓你損失多少？</p>
+      <div class="dr-grid">
+        <span class="dr-pct">+19%</span><span class="dr-desc">每晚只睡 5–6 小時，效率損失比正常高出 19%</span>
+        <span class="dr-pct">+29%</span><span class="dr-desc">每晚不足 5 小時，效率損失高出 29%</span>
+        <span class="dr-pct">+58%</span><span class="dr-desc">輕度失眠者，效率損失比無失眠者高出 58%</span>
+        <span class="dr-pct">+107%</span><span class="dr-desc">中重度失眠者，效率損失是正常人的兩倍以上</span>
+      </div>
+      <p class="dr-src">資料來源：SLEEP 2018（AASM）、Harvard Medical School 2011 — 平均每位失眠員工每年損失相當於 11.3 個工作天</p>
+    </div>
+    <div class="mrow">
+      <div class="mitem"><label>月收入(元)</label><input type="number" id="inc" value="45000" min="0" oninput="liveP()"/></div>
+      <div class="mitem"><label>估計效率損失(%)</label><input type="number" id="lp" value="20" min="0" max="100" oninput="liveP()"/></div>
+    </div>
+    <div class="prod-live">
+      <span>每月等效損失</span><strong id="prod_mo">NT$9,000</strong>
+      <span style="color:#ccc">／</span><span>每年</span><strong id="prod_yr">NT$108,000</strong>
+    </div>
+  </div>
+</div></div>
+
+<div class="sec"><div class="card">
+  <div class="sh"><div class="sn">3</div><span class="st">你的家庭責任地圖</span></div>
+  <p class="sd">你的體力，不只屬於你自己。填寫所有需要你照顧或依賴你的對象。</p>
+  <div class="fam-grid">
+    <div class="fam-card">
+      <h4>長輩（父母/公婆）</h4>
+      <div class="f" style="margin-bottom:7px"><label>人數</label><select id="fe_n"><option value="0">0</option><option value="1">1 位</option><option value="2">2 位</option><option value="3">3 位以上</option></select></div>
+      <div class="f" style="margin-bottom:7px"><label>健康狀況</label><select id="fe_h"><option value="0">健康自理</option><option value="1">需部分協助</option><option value="2">需全程照護</option></select></div>
+      <div class="f"><label>照護費/月(元)</label><input type="number" id="fe_cost" value="0" min="0"/></div>
+    </div>
+    <div class="fam-card">
+      <h4>孩子</h4>
+      <div class="f" style="margin-bottom:7px"><label>人數</label><select id="fc_n"><option value="0">0</option><option value="1">1 位</option><option value="2">2 位</option><option value="3">3 位以上</option></select></div>
+      <div class="f" style="margin-bottom:7px"><label>最小孩子年齡</label><select id="fc_age"><option value="0">尚無</option><option value="1">0–6 歲</option><option value="2">7–12 歲</option><option value="3">13–18 歲</option><option value="4">18 歲以上</option></select></div>
+      <div class="f"><label>育兒支出/月(元)</label><input type="number" id="fc_cost" value="0" min="0"/></div>
+    </div>
+    <div class="fam-card">
+      <h4>伴侶</h4>
+      <div class="f" style="margin-bottom:7px"><label>有伴侶嗎</label><select id="fp_yn"><option value="0">無</option><option value="1">有</option></select></div>
+      <div class="f" style="margin-bottom:7px"><label>伴侶健康狀況</label><select id="fp_h"><option value="0">健康</option><option value="1">慢性病/需關照</option><option value="2">需積極照護</option></select></div>
+      <div class="f"><label>目前關係感受</label><select id="fp_rel"><option value="0">關係穩定</option><option value="1">因疲勞影響互動</option><option value="2">衝突頻繁/張力高</option></select></div>
+    </div>
+    <div class="fam-card">
+      <h4>毛孩（寵物）</h4>
+      <div class="f" style="margin-bottom:7px"><label>有寵物嗎</label><select id="pet_yn"><option value="0">無</option><option value="1">有</option></select></div>
+      <div class="f" style="margin-bottom:7px"><label>照顧需求程度</label><select id="pet_h"><option value="0">低（自理為主）</option><option value="1">中（每日例行照顧）</option><option value="2">高（需密集陪伴/醫療）</option></select></div>
+      <div class="f"><label>每月寵物支出(元)</label><input type="number" id="pet_cost" value="0" min="0"/></div>
+    </div>
+  </div>
+  <div class="sl-grp">
+    <p class="sl-lbl">如果你現在倒下，家庭可以撐多久不出問題（月）</p>
+    <div class="sl-row"><input type="range" min="0" max="24" value="3" step="1" id="fam_buf" oninput="ds('fbuf_o',this.value=='0'?'撐不住':this.value+'個月')"/><span class="sl-val" id="fbuf_o">3個月</span></div>
+  </div>
+  <p class="fam-hint">這個數字代表你的「身體備援空間」——睡眠負債正在讓它悄悄縮短。</p>
+</div></div>
+
+<button class="calc-btn" onclick="calc()">計算我的完整睡眠負債帳單</button>
+
+<div id="res" class="res">
+<div class="divider"></div>
+<div class="banner">
+  <p class="blbl">每年總隱性支出（硬撐 + 照護）</p>
+  <p class="bnum" id="r_total">NT$0</p>
+  <p class="bsub" id="r_sub">這是你現在每年為了「維持運作」付出的代價</p>
+</div>
+
+<div class="cost-compare">
+  <div class="cc-cell">
+    <p class="cc-lbl">為自己硬撐<br>（咖啡、藥物、舒壓…）</p>
+    <p class="cc-num" id="cc_self">NT$0</p>
+    <p class="cc-sub">每年</p>
+    <div class="cc-bar"><div class="cc-fill" id="bar_self" style="width:0%"></div></div>
+  </div>
+  <div class="cc-cell">
+    <p class="cc-lbl">照顧家人/毛孩<br>（照護費、育兒費…）</p>
+    <p class="cc-num" id="cc_care">NT$0</p>
+    <p class="cc-sub">每年</p>
+    <div class="cc-bar"><div class="cc-fill" id="bar_care" style="width:0%"></div></div>
+  </div>
+</div>
+
+<div class="mg">
+  <div class="mc"><p class="ml">累積睡眠缺口</p><p class="mv" id="r_debt">—</p><p class="ms">小時（這段時間身體沒有修復）</p></div>
+  <div class="mc"><p class="ml">效率損失折算</p><p class="mv" id="r_prod">—</p><p class="ms">每年薪資等效損失</p></div>
+  <div class="mc"><p class="ml">家庭備援空間</p><p class="mv" id="r_buf">—</p><p class="ms">你倒下後的緩衝時間</p></div>
+  <div class="mc"><p class="ml">你一年背負的總責任</p><p class="mv" id="r_total2">—</p><p class="ms">硬撐 + 照護 + 效率損失</p></div>
+</div>
+
+<div class="cost-table" id="cost_breakdown">
+  <h3>完整支出明細</h3>
+</div>
+
+<div id="fam_section" class="fam-res" style="display:none">
+  <h3>你目前承擔的照顧責任</h3>
+  <div id="fam_rows"></div>
+  <div class="wi" style="border-top:0.5px solid #f0f0f0;padding-top:10px;margin-top:4px">
+    <div class="wdot" style="margin-top:7px"></div>
+    <p id="fam_msg" style="font-size:13px;color:#666;line-height:1.6"></p>
+  </div>
+</div>
+
+<div class="wl" id="risk_sec"><h3>身體帳單預警</h3></div>
+
+<div class="closing">
+  <h3 id="c_title">你不是在省錢，你是在賒帳</h3>
+  <p id="c_msg">身體沒有倒閉的選項，只有提早或延後還債的差別。</p>
+  <div class="cta-block">
+    <a class="cta-main" href="https://www.instagram.com/rest.to.create/" target="_blank" rel="noopener">預約體驗，從這裡開始 ↗</a>
+    <span class="cta-note">前往 @rest.to.create 了解更多</span>
+  </div>
+</div>
+</div>
+</div>
+
+<script>
+function ds(id,v){const el=document.getElementById(id);if(el)el.textContent=v}
+function gv(id){return parseFloat(document.getElementById(id)?.value)||0}
+function vis(id){const el=document.getElementById(id);return el&&el.classList.contains('vis')}
+function tog(id,btn){const el=document.getElementById(id);btn.classList.toggle('on');el.classList.toggle('vis',btn.classList.contains('on'))}
+function liveP(){
+  const mo=Math.round(gv('inc')*gv('lp')/100);
+  ds('prod_mo','NT$'+mo.toLocaleString());
+  ds('prod_yr','NT$'+(mo*12).toLocaleString());
+}
+function mkRow(label,val){
+  return`<div class="ct-row"><span class="ct-label">${label}</span><span class="ct-val">NT$${val.toLocaleString()}</span></div>`;
+}
+function calc(){
+  const actual=gv('actual'),needed=gv('needed'),dur=gv('dur'),fat=gv('fat');
+  const deficit=Math.max(0,needed-actual);
+  const totalDebt=Math.round(deficit*dur*30);
+  const coffee=(vis('s_coffee')?gv('c1')+gv('c2'):0)*12;
+  const meds=(vis('s_meds')?gv('m1')+gv('m2'):0)*12;
+  const supp=(vis('s_supp')?gv('p1'):0)*12;
+  const clinic=(vis('s_clinic')?gv('cl1')+gv('cl2'):0)*12;
+  const massage=(vis('s_massage')?gv('ms1'):0)*12;
+  const prodLoss=vis('s_prod')?Math.round(gv('inc')*gv('lp')/100)*12:0;
+  const selfTotal=coffee+meds+supp+clinic+massage;
+  const fe_cost=gv('fe_cost')*12;
+  const fc_cost=gv('fc_cost')*12;
+  const pet_cost=gv('pet_cost')*12;
+  const careTotal=fe_cost+fc_cost+pet_cost;
+  const grandTotal=selfTotal+careTotal+prodLoss;
+  ds('r_total','NT$'+grandTotal.toLocaleString());
+  ds('r_sub','硬撐支出 + 照護支出'+(prodLoss>0?' + 效率損失':''));
+  ds('cc_self','NT$'+selfTotal.toLocaleString());
+  ds('cc_care','NT$'+careTotal.toLocaleString());
+  const maxBar=Math.max(selfTotal,careTotal,1);
+  document.getElementById('bar_self').style.width=Math.round(selfTotal/maxBar*100)+'%';
+  document.getElementById('bar_care').style.width=Math.round(careTotal/maxBar*100)+'%';
+  ds('r_debt',totalDebt.toLocaleString());
+  ds('r_prod',vis('s_prod')?'NT$'+prodLoss.toLocaleString():'未計算');
+  const buf=gv('fam_buf');
+  ds('r_buf',buf===0?'幾乎為零':buf+'個月');
+  ds('r_total2','NT$'+grandTotal.toLocaleString());
+  let bhtml='<h3>完整支出明細</h3>';
+  if(coffee>0)bhtml+=mkRow('咖啡／提神飲（年）',coffee);
+  if(meds>0)bhtml+=mkRow('安眠藥／止痛藥（年）',meds);
+  if(supp>0)bhtml+=mkRow('保健食品（年）',supp);
+  if(clinic>0)bhtml+=mkRow('診療／身心科（年）',clinic);
+  if(massage>0)bhtml+=mkRow('按摩／舒壓（年）',massage);
+  if(fe_cost>0)bhtml+=mkRow('長輩照護費（年）',fe_cost);
+  if(fc_cost>0)bhtml+=mkRow('育兒支出（年）',fc_cost);
+  if(pet_cost>0)bhtml+=mkRow('毛孩照護費（年）',pet_cost);
+  if(prodLoss>0)bhtml+=mkRow('效率損失薪資等效（年）',prodLoss);
+  bhtml+=`<div class="ct-row total"><span class="ct-label">每年總計</span><span class="ct-val">NT$${grandTotal.toLocaleString()}</span></div>`;
+  document.getElementById('cost_breakdown').innerHTML=bhtml;
+  const fe_n=gv('fe_n'),fe_h=gv('fe_h');
+  const fc_n=gv('fc_n'),fc_age=gv('fc_age');
+  const fp_yn=gv('fp_yn'),fp_h=gv('fp_h'),fp_rel=gv('fp_rel');
+  const pet_yn=gv('pet_yn'),pet_h=gv('pet_h');
+  const hasFam=fe_n>0||fc_n>0||fp_yn>0||pet_yn>0;
+  if(hasFam){
+    document.getElementById('fam_section').style.display='block';
+    const rows=[];
+    if(fe_n>0){const hl=['健康自理','需部分協助','需全程照護'][fe_h];rows.push({n:`長輩 ${fe_n} 位（${hl}）`,r:fe_h>=1?'若你體力耗盡，誰來接手照顧？':'目前尚可，但你的精力是這段關係的緩衝'});}
+    if(fc_n>0){const al=['','0–6歲','7–12歲','13–18歲','18歲以上'][fc_age]||'';rows.push({n:`孩子 ${fc_n} 位（${al}）`,r:fc_age<=2?'幼童需要穩定的照顧者，你的狀態直接影響他們的安全感':'成長期的孩子需要你的陪伴品質，疲憊的你給不出全部'});}
+    if(fp_yn>0){const rel=['關係穩定','因疲勞影響互動品質','衝突頻繁，需要更多情緒能量'][fp_rel];const fh=fp_h>0?'（伴侶也需要你的關照）':'';rows.push({n:'伴侶'+fh,r:rel});}
+    if(pet_yn>0){const ph=['低度依賴','每日需要例行照顧','需要密集陪伴或醫療照護'][pet_h];rows.push({n:'毛孩',r:`照顧需求：${ph}，疲憊時容易疏於陪伴`});}
+    let fhtml='';
+    rows.forEach(r=>{fhtml+=`<div class="fam-row"><span class="fn">${r.n}</span><span class="fr">${r.r}</span></div>`;});
+    document.getElementById('fam_rows').innerHTML=fhtml;
+    const msgs=[];
+    if(careTotal>0)msgs.push(`你每年的照顧支出約 NT$${careTotal.toLocaleString()}，加上自己硬撐的費用，總計 NT$${grandTotal.toLocaleString()}。`);
+    msgs.push(buf<3?'一旦你因健康問題無法運作，家庭的緩衝幾乎為零——這不是焦慮，是現實的風險缺口。':`你有 ${buf} 個月的緩衝空間，但睡眠負債正在把這個數字往下壓。`);
+    ds('fam_msg',msgs.join(' '));
+  }else{document.getElementById('fam_section').style.display='none';}
+  const risks=[];
+  if(deficit>=2)risks.push(`每晚短少 ${deficit} 小時，研究顯示效率損失比正常人高出 29–58%，免疫力也在持續下滑。`);
+  if(dur>=6)risks.push(`持續 ${dur} 個月的睡眠不足，已進入影響心血管與代謝的長期風險區間。`);
+  if(fat>=6)risks.push(`疲勞指數 ${fat}/10，注意力與反應力明顯下滑，工作失誤與意外風險同步升高。`);
+  if(fat>=3)risks.push('長期睡眠不足影響情緒調節，焦慮與憂鬱的風險隨時間累積。');
+  if(fp_rel>=1)risks.push('疲憊會讓你在最親近的關係中最先失去耐心——伴侶關係的品質也是你的健康指標之一。');
+  if(fe_h>=1||fc_age<=2&&fc_age>0)risks.push('你既是照顧者，又是被消耗的人。這種雙重角色如果沒有足夠的體力支撐，睡眠問題會加速惡化。');
+  risks.push('身體沒有「省下來」的那份睡眠，它只是被拖延，用更高的利息在未來的某一天還清。');
+  let rhtml='<h3>身體帳單預警</h3>';
+  risks.forEach(r=>{rhtml+=`<div class="wi"><div class="wdot"></div><p>${r}</p></div>`;});
+  document.getElementById('risk_sec').innerHTML=rhtml;
+  ds('c_title',grandTotal>60000?'這份帳單，你的身體每天都在記':'你不是在省，你是在讓身體替你墊付');
+  const cm=[];
+  if(grandTotal>0)cm.push(`每年你為了「讓自己和家人繼續運作」，付出了 NT$${grandTotal.toLocaleString()}。`);
+  cm.push(hasFam?'照顧別人之前，先把自己照顧好——這才是你能給家人最長久的禮物。':'現在照顧自己，是你對未來最務實的投資。');
+  ds('c_msg',cm.join(' '));
+  document.getElementById('res').classList.add('vis');
+  setTimeout(()=>document.getElementById('res').scrollIntoView({behavior:'smooth',block:'start'}),100);
+}
+</script>
+</body>
+</html>
